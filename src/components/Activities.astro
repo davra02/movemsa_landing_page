@@ -1,4 +1,8 @@
 ---
+import { Image, getImage } from 'astro:assets';
+import fuerzaSrc from '../assets/Entrenamientos.png';
+import yogaSrc from '../assets/Yoga.png';
+import baileSrc from '../assets/clases_baile.jpeg';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -7,119 +11,70 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
 
-const icons = [
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="24" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M14 32 Q17 22 24 21 Q31 22 34 32" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M10 34 Q17 29 24 29 Q31 29 38 34" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M14 30 Q10 33 9 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M34 30 Q38 33 39 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="26" cy="9" r="4" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M26 13 L22 24 L16 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22 24 L28 28 L32 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M16 30 Q13 34 15 38 Q19 42 24 38 Q28 34 26 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M22 18 L16 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="22" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M22 11.5 L20 20 L12 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M20 20 L22 30 L26 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22 30 L32 34" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M12 24 L6 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M20 20 L30 16 L40 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <line x1="8" y1="24" x2="40" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <rect x="4" y="20" width="7" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/>
-      <rect x="37" y="20" width="7" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/>
-      <rect x="11" y="18" width="5" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-      <rect x="32" y="18" width="5" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="24" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M24 14 L24 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M24 20 L16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M24 20 L32 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M24 30 L18 40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M24 30 L30 40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M20 8 Q18 4 20 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-      <path d="M28 8 Q30 4 28 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-      <path d="M24 6 Q24 2 24 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <line x1="6" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <line x1="6" y1="18" x2="6" y2="40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="42" y1="18" x2="42" y2="40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="24" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M24 17 L22 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M22 22 L18 28 L14 26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22 22 L24 30 L22 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="24" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M24 13.5 L22 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M22 22 L10 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M22 22 L20 32 L10 36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M20 32 L36 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="17" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="31" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M17 14 L15 24 L11 34" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15 24 L19 30 L17 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15 18 L22 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M31 16 L29 26 L25 36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M29 26 L33 32 L31 40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M29 20 L22 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`,
-  `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="24" cy="9" r="4" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M24 13 C24 13 20 16 18 22 C16 28 17 34 17 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M24 13 C24 13 26 16 29 20 C32 24 32 30 31 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M18 22 C20 26 28 26 29 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M16 20 L12 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M30 18 L34 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`,
-];
-
-const activities = [
-  { icon: icons[0], title: t('act1Title'), desc: t('act1Desc') },
-  { icon: icons[1], title: t('act2Title'), desc: t('act2Desc') },
-  { icon: icons[2], title: t('act3Title'), desc: t('act3Desc') },
-  { icon: icons[3], title: t('act4Title'), desc: t('act4Desc') },
-  { icon: icons[4], title: t('act5Title'), desc: t('act5Desc') },
-  { icon: icons[5], title: t('act6Title'), desc: t('act6Desc') },
-  { icon: icons[6], title: t('act7Title'), desc: t('act7Desc') },
-  { icon: icons[7], title: t('act8Title'), desc: t('act8Desc') },
-  { icon: icons[8], title: t('act9Title'), desc: t('act9Desc') },
-];
+// Para cambiar un cartel basta con sustituir su imagen en src/assets.
+const posters = await Promise.all(
+  [
+    { src: fuerzaSrc, name: t('posterStrength'), alt: t('posterStrengthAlt') },
+    { src: yogaSrc, name: t('posterYoga'), alt: t('posterYogaAlt') },
+    { src: baileSrc, name: t('posterDance'), alt: t('posterDanceAlt') },
+  ].map(async (p) => ({ ...p, full: await getImage({ src: p.src, format: 'webp', quality: 90 }) }))
+);
 ---
 
 <section class="activities" id="actividades">
-  <div class="activities__inner container">
-    <header class="activities__header">
-      <span class="section-label">{t('activitiesLabel')}</span>
-      <h2 class="section-title">{t('activitiesTitle1')}<br /><em>{t('activitiesTitle2')}</em></h2>
-      <p class="activities__intro">{t('activitiesIntro')}</p>
-    </header>
+  <header class="activities__header container">
+    <span class="section-label">{t('activitiesLabel')}</span>
+    <h2 class="section-title">{t('activitiesTitle1')}<br /><em>{t('activitiesTitle2')}</em></h2>
+    <p class="activities__intro">{t('activitiesIntro')}</p>
+  </header>
 
-    <div class="activities__grid">
-      {activities.map(({ icon, title, desc }) => (
-        <article class="activity-card reveal">
-          <span class="activity-card__icon" set:html={icon} />
-          <h3 class="activity-card__title">{title}</h3>
-          <p class="activity-card__desc">{desc}</p>
-        </article>
+  <div class="posters" data-posters data-auto="off" role="group" aria-label={t('postersLabel')}>
+    <ul class="posters__stage">
+      {posters.map(({ src, alt, full }, i) => (
+        <li class="poster" data-pos={i} style={`--ratio:${src.width / src.height}`}>
+          <a href={full.src} target="_blank" rel="noopener">
+            <Image
+              src={src}
+              alt={alt}
+              widths={[480, 800, 1120]}
+              sizes="(max-width: 768px) 90vw, 560px"
+              format="webp"
+              quality={85}
+              draggable="false"
+            />
+          </a>
+        </li>
       ))}
+    </ul>
 
-      <article class="activity-card activity-card--more reveal">
-        <span class="activity-card__icon" set:html={`<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 10 L24 38 M10 24 L38 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/></svg>`} />
-        <h3 class="activity-card__title">{t('actMoreTitle')}</h3>
-        <p class="activity-card__desc">{t('actMoreDesc')}</p>
-      </article>
+    <div class="posters__nav" hidden>
+      <div class="posters__tabs">
+        {posters.map(({ name }, i) => (
+          <button type="button" class="posters__tab" aria-current={i === 0 ? 'true' : 'false'}>
+            {name}
+            <span class="posters__bar"><span></span></span>
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        class="posters__toggle"
+        aria-label={t('postersPlay')}
+        data-pause={t('postersPause')}
+        data-play={t('postersPlay')}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+          <path class="icon-play" d="M8 5l11 7-11 7z" />
+        </svg>
+      </button>
     </div>
+  </div>
+
+  <div class="also container">
+    <h3 class="also__title">{t('alsoTitle')}</h3>
+    <p class="also__body">{t('alsoBody')}</p>
+    <a href="https://wa.me/34614056383" target="_blank" rel="noopener" class="btn-primary">{t('alsoCta')}</a>
   </div>
 
   <!-- Wave divider -->
@@ -131,24 +86,111 @@ const activities = [
 </section>
 
 <script>
-  const cards = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          const delay = (i % 4) * 80;
-          setTimeout(() => entry.target.classList.add('visible'), delay);
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  cards.forEach(card => io.observe(card));
+  const root = document.querySelector<HTMLElement>('[data-posters]')!;
+  const stage = root.querySelector<HTMLElement>('.posters__stage')!;
+  const nav = root.querySelector<HTMLElement>('.posters__nav')!;
+  const toggle = root.querySelector<HTMLButtonElement>('.posters__toggle')!;
+  const slides = [...root.querySelectorAll<HTMLElement>('.poster')];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.posters__tab')];
+  let current = 0;
+
+  // Posición de cada cartel: 0 = centro, 1 = derecha, 2 = izquierda.
+  function show(index: number) {
+    const n = slides.length;
+    current = (index + n) % n;
+    slides.forEach((slide, i) => {
+      const pos = (i - current + n) % n;
+      slide.dataset.pos = String(pos);
+      slide.inert = pos !== 0;
+    });
+    tabs.forEach((tab, i) => tab.setAttribute('aria-current', String(i === current)));
+  }
+
+  function setAuto(on: boolean) {
+    root.dataset.auto = on ? 'on' : 'off';
+    toggle.setAttribute('aria-label', (on ? toggle.dataset.pause : toggle.dataset.play)!);
+    stage.setAttribute('aria-live', on ? 'off' : 'polite');
+  }
+
+  // Si alguien elige un cartel es que quiere leerlo: se detiene el pase automático.
+  function choose(index: number) {
+    setAuto(false);
+    show(index);
+  }
+
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => choose(i)));
+  toggle.addEventListener('click', () => setAuto(root.dataset.auto !== 'on'));
+
+  // El ritmo lo marca la barra de la pestaña activa (--interval en el CSS): al llenarse, siguiente cartel.
+  root.addEventListener('animationend', () => show(current + 1));
+
+  // Fuera de pantalla no avanza.
+  new IntersectionObserver(([entry]) => root.toggleAttribute('data-hold', !entry.isIntersecting), {
+    threshold: 0.4,
+  }).observe(stage);
+
+  // Con el ratón sobre el cartel central, tampoco: se está leyendo. Se mide sobre la zona, que está
+  // quieta, porque :hover no se entera cuando es el cartel el que se mueve bajo el cursor.
+  stage.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const fromCenter = Math.abs(e.clientX - window.innerWidth / 2);
+    root.toggleAttribute('data-hover', fromCenter < slides[current].offsetWidth / 2);
+  });
+  stage.addEventListener('pointerleave', () => root.removeAttribute('data-hover'));
+
+  /* ---------- Deslizar con el dedo o el ratón ---------- */
+  let startX: number | null = null;
+  let dragged = false;
+
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    startX = e.clientX;
+    dragged = false;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (!dragged) {
+      if (Math.abs(dx) < 8) return;
+      dragged = true;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('is-dragging');
+    }
+    stage.style.setProperty('--drag', `${dx}px`);
+  });
+  const endDrag = (e: PointerEvent) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    stage.classList.remove('is-dragging');
+    stage.style.removeProperty('--drag');
+    if (dragged && e.type === 'pointerup' && Math.abs(dx) > 40) choose(current + (dx < 0 ? 1 : -1));
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  stage.addEventListener('click', (e) => {
+    if (dragged) {
+      // Era un deslizamiento, no un clic: no se abre el cartel.
+      dragged = false;
+      e.preventDefault();
+    } else if (!(e.target as Element).closest('a')) {
+      // Los carteles laterales están inertes, así que el clic llega aquí: se trae el de ese lado.
+      choose(current + (e.clientX < window.innerWidth / 2 ? -1 : 1));
+    }
+  });
+
+  nav.hidden = false;
+  show(0);
+  setAuto(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 </script>
 
 <style>
   .activities {
+    --interval: 6s; /* tiempo que se ve cada cartel */
+    --text-soft: #47635F;
+
     position: relative;
     background: var(--clr-bg-alt);
     padding-block: 6rem 9rem;
@@ -157,14 +199,14 @@ const activities = [
 
   .activities__header {
     text-align: center;
-    max-width: 640px;
-    margin-inline: auto;
-    margin-block-end: 4rem;
+    max-width: 48rem;
+    margin-block-end: 3rem;
   }
 
   .activities__header .section-label {
     display: block;
     margin-block-end: 0.75rem;
+    color: #1F7A72;
   }
 
   .activities__header .section-title em {
@@ -173,70 +215,221 @@ const activities = [
   }
 
   .activities__intro {
-    margin-block-start: 1.25rem;
+    max-width: 36rem;
+    margin: 1.25rem auto 0;
     font-size: 1.05rem;
-    color: var(--clr-text-muted);
+    color: var(--text-soft);
     line-height: 1.75;
   }
 
-  .activities__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.25rem;
+  /* ---------- Carteles ---------- */
+  .posters__stage {
+    --w: 35rem;
+    --h: 35rem;
+    --side: 0.78;
+    /* Los laterales llegan hasta el borde del contenedor (o de la pantalla, si es más estrecha). */
+    --shift: calc(min(50vw, 34.4rem) - var(--w) * var(--side) / 2);
+
+    position: relative;
+    height: var(--h);
+    list-style: none;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
   }
 
-  .activity-card {
-    background: var(--clr-white);
-    border-radius: var(--radius);
-    padding: 1.75rem 1.5rem;
-    border: 1px solid rgba(75,191,181,0.12);
-    transition: box-shadow var(--transition), transform var(--transition),
-                opacity 0.55s ease,
-                transform 0.55s ease;
+  .poster {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    height: min(var(--h), var(--w) / var(--ratio));
+    aspect-ratio: var(--ratio);
+    transform: translate(calc(-50% + var(--x, 0px) + var(--drag, 0px)), -50%) scale(var(--scale, 1));
+    transition: transform 650ms cubic-bezier(0.22, 0.8, 0.3, 1);
   }
 
-  .activity-card:hover {
-    box-shadow: 0 6px 24px rgba(75,191,181,0.14);
-    transform: translateY(-3px) !important;
+  .poster[data-pos='0'] {
+    z-index: 2;
   }
 
-  .activity-card--more {
-    border-style: dashed;
-    border-color: var(--clr-primary);
-    background: transparent;
+  .poster[data-pos='1'],
+  .poster[data-pos='2'] {
+    z-index: 1;
+    --scale: var(--side);
   }
 
-  .activity-card--more .activity-card__title,
-  .activity-card--more .activity-card__desc {
-    font-style: italic;
-    color: var(--clr-primary-dark);
+  .poster[data-pos='1'] { --x: var(--shift); }
+  .poster[data-pos='2'] { --x: calc(var(--shift) * -1); }
+
+  .posters__stage.is-dragging .poster {
+    transition: none;
   }
 
-  .activity-card__icon {
+  .poster a {
+    position: relative;
     display: block;
-    width: 48px;
-    height: 48px;
-    margin-block-end: 1rem;
-    color: var(--clr-primary-dark);
+    height: 100%;
+    border-radius: calc(var(--radius) * 1.5);
+    overflow: hidden;
+    box-shadow: 0 18px 44px -14px rgba(22,51,48,0.35);
+    cursor: zoom-in;
   }
 
-  .activity-card__icon svg {
+  /* Velo que apaga los laterales. No se usa opacity: al cruzarse, se mezclarían los textos. */
+  .poster a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--clr-bg-alt);
+    opacity: 0.5;
+    transition: opacity 650ms ease;
+  }
+
+  .poster[data-pos='0'] a::after {
+    opacity: 0;
+  }
+
+  .poster :global(img) {
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 
-  .activity-card__title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
+  /* ---------- Pestañas ---------- */
+  .posters__nav {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 26rem) 2.75rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+    padding-inline: 1rem;
+  }
+
+  .posters__nav[hidden] {
+    display: none;
+  }
+
+  .posters__tabs {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .posters__tab {
+    min-height: 2.75rem;
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    font: 500 1rem/1.4 var(--font-body);
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+
+  .posters__tab:hover,
+  .posters__tab[aria-current='true'] {
     color: var(--clr-text);
-    margin-block-end: 0.5rem;
   }
 
-  .activity-card__desc {
-    font-size: 0.9rem;
-    color: var(--clr-text-muted);
-    line-height: 1.65;
+  .posters__tab[aria-current='true'] {
+    font-weight: 600;
+  }
+
+  .posters__bar {
+    display: block;
+    height: 5px;
+    margin-block-start: 0.45rem;
+    border-radius: 5px;
+    background: rgba(22,51,48,0.16);
+    overflow: hidden;
+  }
+
+  .posters__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--clr-surface-dark);
+    transform: translateX(-101%);
+  }
+
+  .posters__tab[aria-current='true'] .posters__bar span {
+    transform: none;
+  }
+
+  .posters[data-auto='on'] .posters__tab[aria-current='true'] .posters__bar span {
+    animation: posters-fill var(--interval) linear;
+  }
+
+  /* En espera: fuera de pantalla, con el ratón sobre el cartel o navegando con teclado. */
+  .posters[data-hold] .posters__bar span,
+  .posters[data-hover] .posters__bar span,
+  .posters:has(:focus-visible) .posters__bar span {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes posters-fill {
+    from { transform: translateX(-101%); }
+    to   { transform: none; }
+  }
+
+  .posters__toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--clr-text);
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+
+  .posters__toggle:hover {
+    background: rgba(22,51,48,0.08);
+  }
+
+  .posters__toggle svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .posters[data-auto='on'] .icon-play,
+  .posters[data-auto='off'] .icon-pause {
+    display: none;
+  }
+
+  .poster a:focus-visible,
+  .posters__tab:focus-visible,
+  .posters__toggle:focus-visible,
+  .also .btn-primary:focus-visible {
+    outline: 3px solid var(--clr-surface-dark);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Texto de apoyo ---------- */
+  .also {
+    max-width: 44rem;
+    margin-block-start: 3.5rem;
+    text-align: center;
+  }
+
+  .also__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--clr-text);
+    text-wrap: balance;
+  }
+
+  .also__body {
+    margin-block: 1rem 1.75rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-soft);
+    text-wrap: pretty;
   }
 
   .activities__wave {
@@ -250,5 +443,21 @@ const activities = [
   .activities__wave svg {
     width: 100%;
     height: 80px;
+  }
+
+  @media (max-width: 768px) {
+    .posters__stage {
+      --w: min(100vw - 3.5rem, 30rem);
+      --h: calc(var(--w) * 1.12);
+      --side: 0.86;
+      --shift: calc(50vw - var(--w) * var(--side) / 2 + 1.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster,
+    .poster a::after {
+      transition: none;
+    }
   }
 </style>

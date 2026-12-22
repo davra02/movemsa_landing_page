@@ -116,15 +116,3 @@ img {
   background: rgba(75,191,181,0.12);
   transform: translateY(-2px);
 }
-
-/* Scroll-reveal base state (used by JS) */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}

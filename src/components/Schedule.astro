@@ -1,7 +1,6 @@
 ---
-import bailesSrc from '../assets/clases_baile.jpeg';
 import defaultCsv from '../data/horario.csv?raw';
-import { parseSchedule, renderSchedule, classTimes } from '../lib/schedule';
+import { parseSchedule, renderSchedule } from '../lib/schedule';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -46,38 +45,6 @@ const rows = parseSchedule(defaultCsv);
         </div>
       </div>
     </div>
-
-    <div class="dance">
-      <a href={bailesSrc.src} target="_blank" rel="noopener" class="dance__poster">
-        <img
-          src={bailesSrc.src}
-          width={bailesSrc.width}
-          height={bailesSrc.height}
-          alt={t('danceImgAlt')}
-          loading="lazy"
-        />
-      </a>
-
-      <div class="dance__info">
-        <span class="dance__badge">{t('danceBadge')}</span>
-        <h3 class="dance__title">{t('danceTitle')}</h3>
-        <p class="dance__intro">{t('danceIntro')}</p>
-
-        <ul class="dance__list">
-          <li class="dance__item">
-            <h4>{t('dance1Title')}</h4>
-            <p class="dance__times" data-class="Danza contemporánea" set:html={classTimes(rows, 'Danza contemporánea', lang)} />
-          </li>
-          <li class="dance__item">
-            <h4>{t('dance2Title')}</h4>
-            <p class="dance__sub">{t('dance2Sub')}</p>
-            <p class="dance__times" data-class="Bailes latinos" set:html={classTimes(rows, 'Bailes latinos', lang)} />
-          </li>
-        </ul>
-
-        <a href="#contacto" class="btn-primary">{t('danceCta')}</a>
-      </div>
-    </div>
   </div>
 
   <!-- Wave divider -->
@@ -89,7 +56,7 @@ const rows = parseSchedule(defaultCsv);
 </section>
 
 <script>
-  import { SHEET_ID, sheetCsvUrl, parseSchedule, renderSchedule, classTimes, type Lang } from '../lib/schedule';
+  import { SHEET_ID, sheetCsvUrl, parseSchedule, renderSchedule, type Lang } from '../lib/schedule';
 
   const section = document.getElementById('horario')!;
   const target = document.getElementById('timetable')!;
@@ -171,10 +138,6 @@ const rows = parseSchedule(defaultCsv);
       if (!rows.length) return; // hoja vacía o mal formada: se queda el horario por defecto
       target.innerHTML = renderSchedule(rows, lang);
       selectDay(selectedDay);
-      section.querySelectorAll<HTMLElement>('[data-class]').forEach((el) => {
-        const times = classTimes(rows, el.dataset.class!, lang);
-        if (times) el.innerHTML = times;
-      });
     } catch {
       // Sin conexión con Google: se queda el horario por defecto.
     }
@@ -417,86 +380,6 @@ const rows = parseSchedule(defaultCsv);
     line-height: 1.2;
   }
 
-  /* ---------- Dance classes highlight ---------- */
-  .dance {
-    margin-block-start: 4rem;
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-    gap: 3rem;
-    align-items: center;
-    background: var(--clr-bg-alt);
-    border-radius: calc(var(--radius) * 1.5);
-    padding: 2.5rem;
-  }
-
-  .dance__poster img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    box-shadow: 0 8px 28px rgba(22,51,48,0.14);
-  }
-
-  .dance__badge {
-    display: inline-block;
-    padding: 0.3rem 0.8rem;
-    border-radius: 50px;
-    background: var(--clr-primary);
-    color: var(--clr-white);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .dance__title {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.15;
-    color: var(--clr-text);
-    margin-block: 0.75rem 0.5rem;
-  }
-
-  .dance__intro {
-    color: var(--clr-text-muted);
-    margin-block-end: 1.75rem;
-  }
-
-  .dance__list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .dance__item {
-    background: var(--clr-white);
-    border-radius: var(--radius);
-    padding: 1.1rem 1.35rem;
-    border-left: 4px solid var(--clr-primary);
-  }
-
-  .dance__item h4 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--clr-text);
-  }
-
-  .dance__sub {
-    font-size: 0.88rem;
-    color: var(--clr-text-muted);
-    margin-block-start: 0.15rem;
-  }
-
-  .dance__times {
-    margin-block-start: 0.4rem;
-    font-weight: 600;
-    color: var(--clr-primary-dark);
-    line-height: 1.6;
-  }
-
   .schedule__wave {
     position: absolute;
     bottom: -1px;
@@ -596,17 +479,6 @@ const rows = parseSchedule(defaultCsv);
       color: var(--clr-text-muted);
       font-size: 0.95rem;
       padding-block: 0.5rem;
-    }
-
-    .dance {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding: 1.5rem;
-    }
-
-    .dance__poster {
-      max-width: 360px;
-      margin-inline: auto;
     }
   }
 </style>

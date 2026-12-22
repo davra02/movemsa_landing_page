@@ -174,25 +174,3 @@ export function renderSchedule(rows: ScheduleRow[], lang: Lang): string {
 
   return table + list;
 }
-
-/** "Lunes y miércoles · 20:00<br/>Jueves · 12:00" para una clase concreta. */
-export function classTimes(rows: ScheduleRow[], className: string, lang: Lang): string {
-  const key = normalize(className);
-  const days = DAY_NAMES[lang];
-  const and = lang === 'es' ? ' y ' : ' & ';
-  const byTime = new Map<number, { time: string; days: number[] }>();
-  for (const r of rows) {
-    if (normalize(r.name) !== key) continue;
-    const g = byTime.get(r.minutes) ?? { time: r.time, days: [] };
-    if (!g.days.includes(r.day)) g.days.push(r.day);
-    byTime.set(r.minutes, g);
-  }
-  return [...byTime.values()]
-    .sort((a, b) => a.days[0] - b.days[0])
-    .map(({ time, days: ds }) => {
-      const names = ds.sort().map((d, i) => (i === 0 ? days[d] : lang === 'es' ? days[d].toLowerCase() : days[d]));
-      const joined = names.length > 1 ? names.slice(0, -1).join(', ') + and + names.at(-1) : names[0];
-      return `${joined} · ${time}`;
-    })
-    .join('<br/>');
-}
