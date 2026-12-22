@@ -7,6 +7,10 @@ interface Props {
 }
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
+
+// Las apps que muestran la vista previa necesitan direcciones absolutas.
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`/og-${lang}.jpg`, Astro.site);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -19,6 +23,21 @@ const t = useTranslations(lang);
     <meta name="generator" content={Astro.generator} />
     <title>{t('pageTitle')}</title>
     <meta name="description" content={t('pageDesc')} />
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook, X…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MovEmSa" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={t('pageTitle')} />
+    <meta property="og:description" content={t('pageDesc')} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('ogImageAlt')} />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

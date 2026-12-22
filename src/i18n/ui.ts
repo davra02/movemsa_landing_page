@@ -3,6 +3,7 @@ const translations = {
     // Layout
     pageTitle: 'MovEmSa — Movimiento, Emoción, Salud',
     pageDesc: 'Clases de ejercicio y rehabilitación en Tomares, Sevilla. Movimiento consciente, bienestar emocional y salud física de la mano.',
+    ogImageAlt: 'Logo de MovEmSa sobre una clase en la sala, con el texto: Yoga, fuerza y baile en Tomares',
 
     // Nav
     navWhy: 'Por qué',
@@ -112,6 +113,7 @@ const translations = {
     // Layout
     pageTitle: 'MovEmSa — Movement, Emotion, Health',
     pageDesc: 'Exercise and rehabilitation classes in Tomares, Sevilla. Conscious movement, emotional wellbeing and physical health — all in one place.',
+    ogImageAlt: 'MovEmSa logo over a class in the studio, with the text: Yoga, strength and dance in Tomares',
 
     // Nav
     navWhy: 'Why',
