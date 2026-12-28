@@ -1,4 +1,6 @@
 ---
+import GiftModal from './GiftModal.astro';
+import { showChristmasPopup } from '../config';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -8,6 +10,7 @@ const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
 ---
 
+{showChristmasPopup && <GiftModal lang={lang} />}
 <section class="hero" id="inicio">
   <div class="hero__content container">
     <div class="hero__panel">

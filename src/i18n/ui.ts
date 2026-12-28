@@ -17,6 +17,11 @@ const translations = {
     navSwitchHref: '/en/',
 
     // Hero
+    giftTitle: 'Regala bienestar.',
+    giftBody: 'Esta Navidad, regala los servicios de MovEmSa.',
+    giftWelcome: '¡Estamos deseando verte por aquí!',
+    giftClose: 'Cerrar promoción',
+    giftLink: 'Contáctanos',
     heroLabel: 'Movimiento · Emoción · Salud',
     heroTitle1: 'Movimiento con propósito.',
     heroTitle2: 'Salud desde adentro.',
@@ -127,6 +132,11 @@ const translations = {
     navSwitchHref: '/',
 
     // Hero
+    giftTitle: 'Give the gift of wellbeing.',
+    giftBody: 'Treat someone to a MovEmSa service this Christmas.',
+    giftWelcome: 'We can’t wait to see you!',
+    giftClose: 'Close promotion',
+    giftLink: 'Contact us',
     heroLabel: 'Movement · Emotion · Health',
     heroTitle1: 'Movement with purpose.',
     heroTitle2: 'Health from within.',
